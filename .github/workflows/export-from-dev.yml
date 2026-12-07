@@ -1,0 +1,55 @@
+# Pull the unmanaged solution out of the DEV environment, unpack it to source files and
+# open a pull request. Run it from the Actions tab whenever you have finished a change in
+# the maker portal. Source control is the system of record; environments are disposable.
+name: Export solution from dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      solution_name:
+        description: Solution unique name
+        default: RequestHub
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Power Platform Tools
+        uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Export unmanaged solution from dev
+        uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ secrets.PP_CLIENT_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-name: ${{ inputs.solution_name }}
+          solution-output-file: out/${{ inputs.solution_name }}.zip
+          managed: false
+
+      - name: Unpack to source
+        uses: microsoft/powerplatform-actions/unpack-solution@v1
+        with:
+          solution-file: out/${{ inputs.solution_name }}.zip
+          solution-folder: solutions/${{ inputs.solution_name }}/src
+          solution-type: Unmanaged
+          overwrite-files: true
+          process-canvas-apps: true   # .msapp -> readable YAML/JSON so diffs are reviewable
+
+      - name: Open a pull request with the changes
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: export/${{ inputs.solution_name }}-${{ github.run_number }}
+          commit-message: "Export ${{ inputs.solution_name }} from dev (run ${{ github.run_number }})"
+          title: "Export ${{ inputs.solution_name }} from dev"
+          body: |
+            Automated export from `${{ vars.PP_DEV_URL }}`.
+            Review the diff under `solutions/${{ inputs.solution_name }}/src`, then merge to deploy to **test**.

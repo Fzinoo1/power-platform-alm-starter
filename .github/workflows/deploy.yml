@@ -1,0 +1,85 @@
+# Build a MANAGED solution from source and promote it: test on every merge to main, then
+# prod behind a GitHub environment approval. Nobody imports by hand.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["solutions/**", "deployment-settings/**", ".github/workflows/deploy.yml"]
+  workflow_dispatch:
+
+env:
+  SOLUTION: RequestHub
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Pack managed solution from source
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-folder: solutions/${{ env.SOLUTION }}/src
+          solution-file: out/${{ env.SOLUTION }}_managed.zip
+          solution-type: Managed
+          process-canvas-apps: true
+
+      - name: Solution checker
+        uses: microsoft/powerplatform-actions/check-solution@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ secrets.PP_CLIENT_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          path: out/${{ env.SOLUTION }}_managed.zip
+          fail-on-analysis-error: true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: managed-solution
+          path: out/${{ env.SOLUTION }}_managed.zip
+
+  deploy-test:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: managed-solution, path: out }
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Import to test
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PP_TEST_URL }}
+          app-id: ${{ secrets.PP_CLIENT_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-file: out/${{ env.SOLUTION }}_managed.zip
+          use-deployment-settings-file: true
+          deployment-settings-file: deployment-settings/test.json
+          force-overwrite: true
+          publish-changes: true
+
+  deploy-prod:
+    needs: deploy-test
+    runs-on: ubuntu-latest
+    environment: prod   # Settings -> Environments -> prod -> Required reviewers = the approval gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: managed-solution, path: out }
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Import to prod
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PP_PROD_URL }}
+          app-id: ${{ secrets.PP_CLIENT_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-file: out/${{ env.SOLUTION }}_managed.zip
+          use-deployment-settings-file: true
+          deployment-settings-file: deployment-settings/prod.json
+          publish-changes: true
