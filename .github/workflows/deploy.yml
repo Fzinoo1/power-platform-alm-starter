@@ -13,6 +13,8 @@ env:
 
 jobs:
   build:
+    # Runs only once the environments exist and PP_DEV_URL is set (GUIDE.md, Part D)
+    if: vars.PP_DEV_URL != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
