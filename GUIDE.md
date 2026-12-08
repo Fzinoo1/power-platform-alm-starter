@@ -22,10 +22,16 @@ If you don't have one, make a tenant of your own:
 3. Open a private browser window, sign in as that user, change the password.
 4. Go to **powerapps.microsoft.com/developerplan** → Get started → sign up with the new
    user. This creates a **developer environment** with Dataverse. Takes a few minutes.
-5. In **admin.powerplatform.microsoft.com** → Environments → New, create two more developer
-   environments (type: Developer) named `Fred - Test` and `Fred - Prod`. The plan allows
-   three. Note each environment's URL (Settings → Details → Environment URL, looks like
-   `https://org1234abcd.crm11.dynamics.com`).
+5. Create two more developer environments named `Fred - Test` and `Fred - Prod` (the plan
+   allows three). The admin centre's "New environment" panel may refuse developer
+   environments; the CLI works regardless:
+   ```bash
+   pac auth create --tenant <tenant-id>
+   pac admin create --name "Fred - Test" --type Developer --macro-region europe-uk --currency GBP --language 1033
+   pac admin create --name "Fred - Prod" --type Developer --macro-region europe-uk --currency GBP --language 1033
+   pac admin list
+   ```
+   Note each environment's URL (looks like `https://org1234abcd.crm11.dynamics.com`).
 
 You now have dev, test and prod. **Screenshot the environments list.**
 
@@ -177,6 +183,9 @@ the diff in the PR, merge, approve. That cycle is the demo.
 | Symptom | Fix |
 |---|---|
 | Developer plan sign-up says "personal accounts not supported" | Use the `@<tenant>.onmicrosoft.com` user from Part A |
+| `pac admin create` says "The tenant does not have a CRM license" | No Power Apps Developer Plan on the tenant yet. M365 admin centre → Marketplace → search "Power Apps for Developer" (£0) → Buy, then assign it to your user. The first developer environment is created for you a minute later |
+| `pac admin create --region unitedkingdom` fails with "macroRegion ... is not valid" | CLI 2.16 validates `--region` against the macro-region list for Developer type. Use `--macro-region europe-uk` and omit `--region` |
+| `pac` on Mac says "You must install .NET" after `brew install dotnet` | `export DOTNET_ROOT=/opt/homebrew/opt/dotnet/libexec; export DOTNET_ROLL_FORWARD=Major` (add to `~/.zprofile`) |
 | `pac auth create` opens the wrong account | `pac auth clear` then retry in a private window |
 | Import fails on connection references | The `ConnectionId` in `deployment-settings/*.json` must be a connection owned by the app user in that environment: create the connections in test/prod while signed in as yourself, share them with the app user, paste the ids |
 | Solution checker fails the build | Open the report in the Actions log; most findings are Canvas formula warnings you can fix in minutes. Set `fail-on-analysis-error: false` temporarily if you need to unblock |
