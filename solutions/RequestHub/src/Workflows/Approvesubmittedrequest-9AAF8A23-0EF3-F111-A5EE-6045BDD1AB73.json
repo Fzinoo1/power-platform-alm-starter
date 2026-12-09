@@ -1,0 +1,218 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_bc4a9"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "cti_sharedapprovals_13259"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "When_a_row_is_added,_modified_or_deleted": {
+          "metadata": {
+            "operationMetadataId": "d8db26c0-745a-401e-b3e6-10c7183e2c92"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "cti_request",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filterexpression": "cti_status eq 770640001"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Start_and_wait_for_an_approval": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "d124fa66-1e84-4bc6-a711-c177174309d3"
+          },
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "approvalType": "Basic",
+              "WebhookApprovalCreationInput/title": "Request:@{triggerOutputs()?['body/cti_title']}",
+              "WebhookApprovalCreationInput/assignedTo": "fred@freddieilesanmigmail.onmicrosoft.com",
+              "WebhookApprovalCreationInput/details": "Amount:@{triggerOutputs()?['body/cti_amount']}\nJustification:@{triggerOutputs()?['body/cti_justification']}\n\n",
+              "WebhookApprovalCreationInput/enableNotifications": true,
+              "WebhookApprovalCreationInput/enableReassignment": true
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+              "operationId": "StartAndWaitForAnApproval",
+              "connectionName": "shared_approvals"
+            }
+          }
+        },
+        "Condition": {
+          "actions": {
+            "Apply_to_each": {
+              "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
+              "actions": {
+                "Update_a_row": {
+                  "metadata": {
+                    "operationMetadataId": "06ba2c51-0786-445b-be87-5682b3c533ea"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "entityName": "cti_requests",
+                      "recordId": "@triggerOutputs()?['body/cti_requestid']",
+                      "item/cti_decisioncomment": "@items('Apply_to_each')?['comments']",
+                      "item/cti_status": 770640002
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "UpdateOnlyRecord",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  }
+                },
+                "Add_a_new_row": {
+                  "runAfter": {
+                    "Update_a_row": [
+                      "Succeeded"
+                    ]
+                  },
+                  "metadata": {
+                    "operationMetadataId": "4c9d4f4f-ec4c-4439-947d-5c08302d4ce4"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "entityName": "cti_approvaldecisions",
+                      "item/cti_name": "Approved ",
+                      "item/cti_comment": "@items('Apply_to_each')?['comments']",
+                      "item/cti_outcome": 770640000,
+                      "item/cti_Request@odata.bind": "cti_requests(@{triggerOutputs()?['body/cti_requestid']})"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "CreateRecord",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  }
+                }
+              },
+              "metadata": {
+                "operationMetadataId": "a5213468-39b7-4d6a-a5d1-d93ca10bddc7"
+              },
+              "type": "Foreach"
+            }
+          },
+          "runAfter": {
+            "Start_and_wait_for_an_approval": [
+              "Succeeded"
+            ]
+          },
+          "else": {
+            "actions": {
+              "Apply_to_each_2": {
+                "foreach": "@outputs('Start_and_wait_for_an_approval')?['body/responses']",
+                "actions": {
+                  "Update_a_row_2": {
+                    "metadata": {
+                      "operationMetadataId": "a8fb7d1a-73ed-430e-a98f-3d29552934b1"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "parameters": {
+                        "entityName": "cti_requests",
+                        "recordId": "@triggerOutputs()?['body/cti_requestid']",
+                        "item/cti_decisioncomment": "@items('Apply_to_each_2')?['comments']",
+                        "item/cti_status": 770640003
+                      },
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord",
+                        "connectionName": "shared_commondataserviceforapps"
+                      }
+                    }
+                  },
+                  "Add_a_new_row_2": {
+                    "runAfter": {
+                      "Update_a_row_2": [
+                        "Succeeded"
+                      ]
+                    },
+                    "metadata": {
+                      "operationMetadataId": "7826fe33-50bb-434c-8a4c-1e5ef22fa93a"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "parameters": {
+                        "entityName": "cti_approvaldecisions",
+                        "item/cti_name": "Rejected",
+                        "item/cti_comment": "@items('Apply_to_each_2')?['comments']",
+                        "item/cti_outcome": 770640001,
+                        "item/cti_Request@odata.bind": "cti_requests(@{triggerOutputs()?['body/cti_requestid']})"
+                      },
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "connectionName": "shared_commondataserviceforapps"
+                      }
+                    }
+                  }
+                },
+                "metadata": {
+                  "operationMetadataId": "efab8b2f-cd04-422d-b1b5-d13a4811987d"
+                },
+                "type": "Foreach"
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@outputs('Start_and_wait_for_an_approval')?['body/outcome']",
+                  "Approve"
+                ]
+              }
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7f0cd8d3-acf6-4f00-9e21-cfda45e605e0"
+          },
+          "type": "If"
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
