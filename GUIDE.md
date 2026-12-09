@@ -129,13 +129,16 @@ brew install dotnet-sdk
 dotnet tool install --global Microsoft.PowerApps.CLI.Tool
 pac auth create --environment "https://<dev-env>.crm11.dynamics.com"   # browser sign-in
 pac solution export --name RequestHub --path out/RequestHub.zip --managed false
+pac solution export --name RequestHub --path out/RequestHub_managed.zip --managed true
 pac solution unpack --zipfile out/RequestHub.zip --folder solutions/RequestHub/src \
-  --packagetype Unmanaged --processCanvasApps
+  --packagetype Both
 git add solutions && git commit -m "Initial export of RequestHub" && git push
 ```
-Now `solutions/RequestHub/src` holds the tables, roles, apps (as YAML), flows (as JSON) and
-environment variables as reviewable text. Open the folder and look; this is what "solution
-as source" means in a JD.
+Or skip the local step and run **Export solution from dev** from the Actions tab once Part D
+is done; it does the same and opens a PR. Either way `solutions/RequestHub/src` then holds
+the tables, forms, views, roles, flows (as JSON) and environment variables as reviewable
+text. The Canvas app stays packed as an `.msapp`. Open the folder and look; this is what
+"solution as source" means in a JD.
 
 ## Part D: service principal for the pipeline (30 min)
 
@@ -193,4 +196,3 @@ the diff in the PR, merge, approve. That cycle is the demo.
 | `pac auth create` opens the wrong account | `pac auth clear` then retry in a private window |
 | Import fails on connection references | The `ConnectionId` in `deployment-settings/*.json` must be a connection owned by the app user in that environment: create the connections in test/prod while signed in as yourself, share them with the app user, paste the ids |
 | Solution checker fails the build | Open the report in the Actions log; most findings are Canvas formula warnings you can fix in minutes. Set `fail-on-analysis-error: false` temporarily if you need to unblock |
-| Canvas app not unpacking to YAML | Make sure `process-canvas-apps: true` is set on both unpack and pack |
