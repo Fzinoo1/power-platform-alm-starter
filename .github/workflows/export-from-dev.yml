@@ -35,14 +35,26 @@ jobs:
           solution-output-file: out/${{ inputs.solution_name }}.zip
           managed: false
 
+      # A managed package can only be built from source that was unpacked from BOTH forms,
+      # so export the managed form too. The packager finds it by the _managed suffix.
+      - name: Export managed solution from dev
+        uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ secrets.PP_CLIENT_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-name: ${{ inputs.solution_name }}
+          solution-output-file: out/${{ inputs.solution_name }}_managed.zip
+          managed: true
+
       - name: Unpack to source
         uses: microsoft/powerplatform-actions/unpack-solution@v1
         with:
           solution-file: out/${{ inputs.solution_name }}.zip
           solution-folder: solutions/${{ inputs.solution_name }}/src
-          solution-type: Unmanaged
+          solution-type: Both
           overwrite-files: true
-          process-canvas-apps: true   # .msapp -> readable YAML/JSON so diffs are reviewable
 
       - name: Open a pull request with the changes
         uses: peter-evans/create-pull-request@v7

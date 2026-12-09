@@ -26,7 +26,6 @@ jobs:
           solution-folder: solutions/${{ env.SOLUTION }}/src
           solution-file: out/${{ env.SOLUTION }}_managed.zip
           solution-type: Managed
-          process-canvas-apps: true
 
       - name: Solution checker
         uses: microsoft/powerplatform-actions/check-solution@v1
