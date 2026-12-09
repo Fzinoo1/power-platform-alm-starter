@@ -23,24 +23,8 @@
       <statecode>0</statecode>
       <statuscode>1</statuscode>
     </connectionreference>
-    <connectionreference connectionreferencelogicalname="cti_sharedcommondataserviceforapps_6dcd1">
-      <connectionreferencedisplayname>Microsoft Dataverse RequestHub-6dcd1</connectionreferencedisplayname>
-      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
-      <iscustomizable>1</iscustomizable>
-      <promptingbehavior>0</promptingbehavior>
-      <statecode>0</statecode>
-      <statuscode>1</statuscode>
-    </connectionreference>
-    <connectionreference connectionreferencelogicalname="cti_sharedcommondataserviceforapps_c6ccd">
-      <connectionreferencedisplayname>Microsoft Dataverse RequestHub-c6ccd</connectionreferencedisplayname>
-      <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
-      <iscustomizable>1</iscustomizable>
-      <promptingbehavior>0</promptingbehavior>
-      <statecode>0</statecode>
-      <statuscode>1</statuscode>
-    </connectionreference>
-    <connectionreference connectionreferencelogicalname="cti_sharedcommondataserviceforapps_ccfeb">
-      <connectionreferencedisplayname>Microsoft Dataverse RequestHub-ccfeb</connectionreferencedisplayname>
+    <connectionreference connectionreferencelogicalname="new_sharedcommondataserviceforapps_bc4a9">
+      <connectionreferencedisplayname>Microsoft Dataverse</connectionreferencedisplayname>
       <connectorid>/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps</connectorid>
       <iscustomizable>1</iscustomizable>
       <promptingbehavior>0</promptingbehavior>
