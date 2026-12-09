@@ -1,11 +1,13 @@
 {
   "EnvironmentVariables": [
-    { "SchemaName": "cti_ApprovalThreshold", "Value": "1000" },
-    { "SchemaName": "cti_NotificationsEnabled", "Value": "yes" }
+    {
+      "SchemaName": "cti_ApprovalThreshold",
+      "Value": "1000"
+    },
+    {
+      "SchemaName": "cti_NotificationsEnabled",
+      "Value": "yes"
+    }
   ],
-  "ConnectionReferences": [
-    { "LogicalName": "cti_sharedcommondataserviceforapps", "ConnectionId": "", "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps" },
-    { "LogicalName": "cti_sharedapprovals", "ConnectionId": "", "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_approvals" },
-    { "LogicalName": "cti_sharedoffice365", "ConnectionId": "", "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365" }
-  ]
+  "ConnectionReferences": []
 }
