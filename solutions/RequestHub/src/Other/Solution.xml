@@ -97,10 +97,6 @@
         <Dependent type="80" schemaName="cti_RequestHubApprovals" displayName="Request Hub Approvals" />
       </MissingDependency>
       <MissingDependency>
-        <Required type="connectionreference" displayName="new_sharedcommondataserviceforapps_bc4a9" solution="Active" id.connectionreferencelogicalname="new_sharedcommondataserviceforapps_bc4a9" />
-        <Dependent type="29" displayName="Approve submitted request" id="{9aaf8a23-0ef3-f111-a5ee-6045bdd1ab73}" />
-      </MissingDependency>
-      <MissingDependency>
         <Required type="SettingDefinition" displayName="AppChannel" solution="msdyn_AppFrameworkInfraExtensions (1.0.0.28)" id.uniquename="AppChannel">
           <package appName="PowerAppsAppFramework Package" version="1.0.0.30">PowerAppsAppFramework_Anchor (1.0.0.30)</package>
         </Required>
