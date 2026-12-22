@@ -6,8 +6,9 @@
 > pipeline. Both approval flows are switched on in test and prod. The Power BI page is built
 > in the Power BI service over the dev data.
 >
-> Not done yet: the reminder branch, and an end-to-end run in test and prod. Those
-> environments hold no client data, so the flow has only been proven in dev.
+> A smoke test in prod on 22 December 2026 ran one request end to end: submitted, approved by
+> the regional approver, status updated and the decision logged. Not done yet: the reminder
+> branch, and an end-to-end run in test.
 >
 > After the first import into a new environment, the two connection references need a
 > connection before the flows will turn on. That was done by hand in test and prod.
@@ -61,6 +62,12 @@ The Power BI page over the 60 sample requests. How each figure is worked out, an
 against the sample file, is in [power-bi.md](power-bi.md):
 
 ![Power BI page for client report requests](screenshots/power-bi-page.png)
+
+The same flow in the prod environment after deployment, with one smoke-test request approved.
+The owner is the pipeline's service principal, which shows the flow arrived through the
+pipeline and was not built by hand:
+
+![Successful flow run in the prod environment](screenshots/prod-flow-run.png)
 
 Results for each scenario are in [uat-checklist.md](uat-checklist.md).
 
