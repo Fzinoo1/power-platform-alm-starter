@@ -1,0 +1,337 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_bc4a9"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_approvals": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "cti_sharedapprovals_13259"
+        },
+        "api": {
+          "name": "shared_approvals"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "Fallback Approver Email (cti_FallbackApproverEmail)": {
+          "defaultValue": "fred@freddieilesanmigmail.onmicrosoft.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "cti_FallbackApproverEmail"
+          }
+        }
+      },
+      "triggers": {
+        "When_a_client_report_request_is_submitted": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "parameters": {
+              "subscriptionRequest/message": 4,
+              "subscriptionRequest/entityname": "cti_clientreportrequest",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "cti_status",
+              "subscriptionRequest/filterexpression": "cti_status eq 770640000"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Try": {
+          "type": "Scope",
+          "runAfter": {},
+          "actions": {
+            "Get_client": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "cti_clients",
+                  "recordId": "@triggerOutputs()?['body/_cti_client_value']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "GetItem"
+                }
+              }
+            },
+            "Client_is_active": {
+              "type": "If",
+              "runAfter": {
+                "Get_client": [
+                  "Succeeded"
+                ]
+              },
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('Get_client')?['body/cti_active']",
+                      true
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Has_regional_approver": {
+                  "type": "If",
+                  "runAfter": {},
+                  "expression": {
+                    "and": [
+                      {
+                        "not": {
+                          "equals": [
+                            "@outputs('Get_client')?['body/_cti_regionalapprover_value']",
+                            "@null"
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Get_approver": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "systemusers",
+                          "recordId": "@outputs('Get_client')?['body/_cti_regionalapprover_value']",
+                          "$select": "domainname,fullname"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "GetItem"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Mark_fallback_approver_used": {
+                        "runAfter": {},
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "entityName": "cti_clientreportrequests",
+                            "recordId": "@triggerOutputs()?['body/cti_clientreportrequestid']",
+                            "item/cti_fallbackused": true
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "Start_and_wait_for_an_approval": {
+                  "runAfter": {
+                    "Has_regional_approver": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnectionWebhook",
+                  "inputs": {
+                    "parameters": {
+                      "approvalType": "Basic",
+                      "WebhookApprovalCreationInput/title": "Client report request: @{triggerOutputs()?['body/cti_title']}",
+                      "WebhookApprovalCreationInput/assignedTo": "@{coalesce(body('Get_approver')?['domainname'], parameters('Fallback Approver Email (cti_FallbackApproverEmail)'))}",
+                      "WebhookApprovalCreationInput/details": "Client: @{outputs('Get_client')?['body/cti_name']} (@{outputs('Get_client')?['body/cti_clientreference']})\nReport type: @{triggerOutputs()?['body/cti_reporttype@OData.Community.Display.V1.FormattedValue']}\nNeeded by: @{triggerOutputs()?['body/cti_neededby']}\nNotes: @{triggerOutputs()?['body/cti_notes']}",
+                      "WebhookApprovalCreationInput/enableNotifications": true,
+                      "WebhookApprovalCreationInput/enableReassignment": true
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_approvals",
+                      "connectionName": "shared_approvals",
+                      "operationId": "StartAndWaitForAnApproval"
+                    }
+                  }
+                },
+                "Approved": {
+                  "type": "If",
+                  "runAfter": {
+                    "Start_and_wait_for_an_approval": [
+                      "Succeeded"
+                    ]
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "equals": [
+                          "@outputs('Start_and_wait_for_an_approval')?['body/outcome']",
+                          "Approve"
+                        ]
+                      }
+                    ]
+                  },
+                  "actions": {
+                    "Set_status_Approved": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "cti_clientreportrequests",
+                          "recordId": "@triggerOutputs()?['body/cti_clientreportrequestid']",
+                          "item/cti_status": 770640001,
+                          "item/cti_decidedon": "@utcNow()"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "UpdateOnlyRecord"
+                        }
+                      }
+                    },
+                    "Log_approval": {
+                      "runAfter": {
+                        "Set_status_Approved": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "entityName": "cti_approvaldecisions",
+                          "item/cti_name": "Approved",
+                          "item/cti_comment": "@first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments']",
+                          "item/cti_outcome": 770640000,
+                          "item/cti_ClientReportRequest@odata.bind": "cti_clientreportrequests(@{triggerOutputs()?['body/cti_clientreportrequestid']})"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                          "connectionName": "shared_commondataserviceforapps",
+                          "operationId": "CreateRecord"
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "actions": {
+                      "Set_status_Rejected": {
+                        "runAfter": {},
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "entityName": "cti_clientreportrequests",
+                            "recordId": "@triggerOutputs()?['body/cti_clientreportrequestid']",
+                            "item/cti_status": 770640002,
+                            "item/cti_decidedon": "@utcNow()"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "UpdateOnlyRecord"
+                          }
+                        }
+                      },
+                      "Log_rejection": {
+                        "runAfter": {
+                          "Set_status_Rejected": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "OpenApiConnection",
+                        "inputs": {
+                          "parameters": {
+                            "entityName": "cti_approvaldecisions",
+                            "item/cti_name": "Rejected",
+                            "item/cti_comment": "@first(outputs('Start_and_wait_for_an_approval')?['body/responses'])?['comments']",
+                            "item/cti_outcome": 770640001,
+                            "item/cti_ClientReportRequest@odata.bind": "cti_clientreportrequests(@{triggerOutputs()?['body/cti_clientreportrequestid']})"
+                          },
+                          "host": {
+                            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                            "connectionName": "shared_commondataserviceforapps",
+                            "operationId": "CreateRecord"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Reject_inactive_client": {
+                    "runAfter": {},
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "parameters": {
+                        "entityName": "cti_clientreportrequests",
+                        "recordId": "@triggerOutputs()?['body/cti_clientreportrequestid']",
+                        "item/cti_status": 770640002,
+                        "item/cti_decidedon": "@utcNow()",
+                        "item/cti_notes": "@{triggerOutputs()?['body/cti_notes']}\n[Automatic] Rejected: client is inactive."
+                      },
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "connectionName": "shared_commondataserviceforapps",
+                        "operationId": "UpdateOnlyRecord"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Catch": {
+          "type": "Scope",
+          "runAfter": {
+            "Try": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "actions": {
+            "Record_failure_on_request": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "cti_clientreportrequests",
+                  "recordId": "@triggerOutputs()?['body/cti_clientreportrequestid']",
+                  "item/cti_notes": "@{triggerOutputs()?['body/cti_notes']}\n[Flow error] Run @{workflow()?['run']?['name']} failed. The request is still Submitted."
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateOnlyRecord"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

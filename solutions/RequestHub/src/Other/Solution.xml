@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<ImportExportXml version="9.2.26112.154" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26112.154" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26112.00154">
+<ImportExportXml version="9.2.26114.166" SolutionPackageVersion="9.2" languagecode="1033" generatedBy="CrmLive" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" OrganizationVersion="9.2.26114.166" OrganizationSchemaType="Standard" CRMServerServiceabilityVersion="9.2.26114.00166">
   <SolutionManifest>
     <UniqueName>RequestHub</UniqueName>
     <LocalizedNames>
@@ -79,12 +79,16 @@
     </Publisher>
     <RootComponents>
       <RootComponent type="1" schemaName="cti_approvaldecision" behavior="0" />
+      <RootComponent type="1" schemaName="cti_client" behavior="0" />
+      <RootComponent type="1" schemaName="cti_clientreportrequest" behavior="0" />
       <RootComponent type="1" schemaName="cti_request" behavior="0" />
       <RootComponent type="1" schemaName="systemuser" behavior="1" />
       <RootComponent type="20" id="{4aa159f6-baf2-f111-a5ee-6045bdd1ab73}" behavior="0" />
       <RootComponent type="20" id="{5d9dc7f4-bdf2-f111-a5ee-6045bdd1ab73}" behavior="0" />
+      <RootComponent type="29" id="{00420ba9-adfd-f111-a2d0-6045bdd1ab73}" behavior="0" />
       <RootComponent type="29" id="{73a68c11-b9f2-f111-a5ee-6045bdd1ab73}" behavior="0" />
       <RootComponent type="29" id="{9aaf8a23-0ef3-f111-a5ee-6045bdd1ab73}" behavior="0" />
+      <RootComponent type="29" id="{b89b2de2-b1fd-f111-a2d0-6045bdd1ab73}" behavior="0" />
       <RootComponent type="300" schemaName="cti_requesthub_f7526" behavior="0" />
       <RootComponent type="62" schemaName="cti_RequestHubApprovals" behavior="0" />
       <RootComponent type="80" schemaName="cti_RequestHubApprovals" behavior="0" />

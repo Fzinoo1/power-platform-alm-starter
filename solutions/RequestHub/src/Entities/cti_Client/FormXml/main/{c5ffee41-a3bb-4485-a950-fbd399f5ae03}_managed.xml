@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{c5ffee41-a3bb-4485-a950-fbd399f5ae03}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{cc2b271a-5b70-4fa3-b127-a6718f164c00}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{8db3b09e-e46b-4158-8bda-0cd98d246f23}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{9b7b2866-7935-47c4-949c-7eb5b08ae067}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="cti_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cti_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{67bb3d30-2e90-4039-8420-0824ddf0a0e0}">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{e79621ef-093a-459d-8f9a-1268b17ea853}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="cti_clientreference" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cti_clientreference" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{125d9ee3-c14f-47d1-beea-c04a1b0f2aa8}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="cti_region" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="cti_region" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ecfeb7a4-abbc-4bdb-b560-07925e1a7e28}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="cti_segment" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="cti_segment" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5d74f9f9-3a17-4824-a1a3-a0ca9e1c4cee}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="cti_regionalapprover" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cti_regionalapprover" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{aa0f6661-2259-492c-b4f1-57a2634a91ff}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="" languagecode="1033" />
+                        </labels>
+                        <control id="cti_active" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="cti_active" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
