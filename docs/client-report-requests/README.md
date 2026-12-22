@@ -36,6 +36,10 @@ client was inactive.
 
 ![Flow run history showing three successful runs](screenshots/flow-run-history.png)
 
+A request after the regional approver approved it, with Status set by the flow:
+
+![Request approved by the regional approver](screenshots/request-approved.png)
+
 The inactive-client request, rejected by the flow with the reason written to Notes and no
 approval sent:
 
