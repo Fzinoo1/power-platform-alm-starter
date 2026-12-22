@@ -3,8 +3,7 @@
 > **Status: built and tested in the dev environment on 22 December 2026.** The two tables,
 > the approval flow, the business rule, the security role changes and the menu entries are
 > live in dev and exported to source through the pipeline. The Power BI page is built in the Power BI
-> service, and the Request Hub canvas app has a new report request screen (saved in dev, not
-> yet published or exported). Still to build: the reminder branch. Not yet deployed to test
+> service, and the Request Hub canvas app has a new report request screen (published in dev). Still to build: the reminder branch. Not yet deployed to test
 > or prod.
 >
 > All data is synthetic. Harbourgate Asset Management is a fictional firm and every client

@@ -10,7 +10,7 @@
     },
     {
       "SchemaName": "cti_FallbackApproverEmail",
-      "Value": "REPLACE_WITH_FALLBACK_APPROVER_UPN"
+      "Value": "fred@freddieilesanmigmail.onmicrosoft.com"
     },
     {
       "SchemaName": "cti_ReminderAfterDays",
