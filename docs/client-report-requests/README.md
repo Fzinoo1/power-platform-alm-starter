@@ -1,10 +1,16 @@
 # Client report requests: a second process on Request Hub
 
-> **Status: built and tested in the dev environment on 22 December 2026.** The two tables,
-> the approval flow, the business rule, the security role changes and the menu entries are
-> live in dev and exported to source through the pipeline. The Power BI page is built in the Power BI
-> service, and the Request Hub canvas app has a new report request screen (published in dev). Still to build: the reminder branch. Not yet deployed to test
-> or prod.
+> **Status: built, tested in dev and deployed to test and prod on 22 December 2026.** The two
+> tables, the approval flow, the business rule, the canvas screen, the security role changes
+> and the menu entries were exported to source and promoted as a managed solution through the
+> pipeline. Both approval flows are switched on in test and prod. The Power BI page is built
+> in the Power BI service over the dev data.
+>
+> Not done yet: the reminder branch, and an end-to-end run in test and prod. Those
+> environments hold no client data, so the flow has only been proven in dev.
+>
+> After the first import into a new environment, the two connection references need a
+> connection before the flows will turn on. That was done by hand in test and prod.
 >
 > All data is synthetic. Harbourgate Asset Management is a fictional firm and every client
 > name is made up.
