@@ -1,19 +1,35 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <EntityRelationship Name="business_unit_cti_approvaldecision" />
+  <EntityRelationship Name="business_unit_cti_client" />
+  <EntityRelationship Name="business_unit_cti_clientreportrequest" />
   <EntityRelationship Name="business_unit_cti_request" />
   <EntityRelationship Name="cti_approvaldecision_Request_cti_request" />
+  <EntityRelationship Name="cti_Client_cti_ClientReportRequest" />
+  <EntityRelationship Name="cti_ClientReportRequest_cti_ApprovalDecision" />
   <EntityRelationship Name="cti_request_Decidedby_systemuser" />
   <EntityRelationship Name="cti_request_Requestedby_systemuser" />
+  <EntityRelationship Name="cti_systemuser_cti_Client_RegionalApprover" />
+  <EntityRelationship Name="cti_systemuser_cti_ClientReportRequest_RequestedBy" />
   <EntityRelationship Name="lk_cti_approvaldecision_createdby" />
   <EntityRelationship Name="lk_cti_approvaldecision_modifiedby" />
+  <EntityRelationship Name="lk_cti_client_createdby" />
+  <EntityRelationship Name="lk_cti_client_modifiedby" />
+  <EntityRelationship Name="lk_cti_clientreportrequest_createdby" />
+  <EntityRelationship Name="lk_cti_clientreportrequest_modifiedby" />
   <EntityRelationship Name="lk_cti_request_createdby" />
   <EntityRelationship Name="lk_cti_request_modifiedby" />
   <EntityRelationship Name="owner_cti_approvaldecision" />
+  <EntityRelationship Name="owner_cti_client" />
+  <EntityRelationship Name="owner_cti_clientreportrequest" />
   <EntityRelationship Name="owner_cti_request" />
   <EntityRelationship Name="team_cti_approvaldecision" />
+  <EntityRelationship Name="team_cti_client" />
+  <EntityRelationship Name="team_cti_clientreportrequest" />
   <EntityRelationship Name="team_cti_request" />
   <EntityRelationship Name="TransactionCurrency_cti_Request" />
   <EntityRelationship Name="user_cti_approvaldecision" />
+  <EntityRelationship Name="user_cti_client" />
+  <EntityRelationship Name="user_cti_clientreportrequest" />
   <EntityRelationship Name="user_cti_request" />
 </EntityRelationships>

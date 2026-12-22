@@ -4,10 +4,13 @@
   <IsAutoAssigned>0</IsAutoAssigned>
   <RolePrivileges>
     <RolePrivilege name="prvActivateSynchronousWorkflow" level="Basic" />
+    <RolePrivilege name="prvAppendcti_ClientReportRequest" level="Basic" />
     <RolePrivilege name="prvAppendcti_Request" level="Basic" />
     <RolePrivilege name="prvAppendNewProcess" level="Global" />
     <RolePrivilege name="prvAppendToAsyncOperation" level="Basic" />
     <RolePrivilege name="prvAppendTocti_ApprovalDecision" level="Basic" />
+    <RolePrivilege name="prvAppendTocti_Client" level="Global" />
+    <RolePrivilege name="prvAppendTocti_ClientReportRequest" level="Basic" />
     <RolePrivilege name="prvAppendTocti_Request" level="Basic" />
     <RolePrivilege name="prvAppendToNewProcess" level="Global" />
     <RolePrivilege name="prvAppendToTranslationProcess" level="Global" />
@@ -19,6 +22,7 @@
     <RolePrivilege name="prvAssignAsyncOperation" level="Basic" />
     <RolePrivilege name="prvAssignWorkflow" level="Basic" />
     <RolePrivilege name="prvAssignWorkflowSession" level="Basic" />
+    <RolePrivilege name="prvCreatecti_ClientReportRequest" level="Basic" />
     <RolePrivilege name="prvCreatecti_Request" level="Basic" />
     <RolePrivilege name="prvCreateNewProcess" level="Global" />
     <RolePrivilege name="prvCreateSharePointData" level="Global" />
@@ -42,6 +46,8 @@
     <RolePrivilege name="prvReadBusinessUnit" level="Global" />
     <RolePrivilege name="prvReadComplexControl" level="Global" />
     <RolePrivilege name="prvReadcti_ApprovalDecision" level="Basic" />
+    <RolePrivilege name="prvReadcti_Client" level="Global" />
+    <RolePrivilege name="prvReadcti_ClientReportRequest" level="Basic" />
     <RolePrivilege name="prvReadcti_Request" level="Basic" />
     <RolePrivilege name="prvReadCustomization" level="Global" />
     <RolePrivilege name="prvReadEntity" level="Global" />
@@ -83,6 +89,7 @@
     <RolePrivilege name="prvShareWorkflowSession" level="Basic" />
     <RolePrivilege name="prvWorkflowExecution" level="Global" />
     <RolePrivilege name="prvWriteAsyncOperation" level="Basic" />
+    <RolePrivilege name="prvWritecti_ClientReportRequest" level="Basic" />
     <RolePrivilege name="prvWritecti_Request" level="Basic" />
     <RolePrivilege name="prvWriteNewProcess" level="Global" />
     <RolePrivilege name="prvWriteSharePointData" level="Global" />

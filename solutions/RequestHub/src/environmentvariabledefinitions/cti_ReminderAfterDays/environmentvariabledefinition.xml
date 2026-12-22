@@ -1,0 +1,11 @@
+<environmentvariabledefinition schemaname="cti_ReminderAfterDays">
+  <defaultvalue>1</defaultvalue>
+  <displayname default="Reminder After Days">
+    <label description="Reminder After Days" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

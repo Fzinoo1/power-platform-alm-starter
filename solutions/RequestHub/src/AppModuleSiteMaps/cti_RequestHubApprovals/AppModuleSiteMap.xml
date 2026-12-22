@@ -13,6 +13,8 @@
       <Group Id="group_fd9f4826" ResourceId="SitemapDesigner.NewGroup" DescriptionResourceId="SitemapDesigner.NewGroup" IntroducedVersion="7.0.0.0" IsProfile="false" ToolTipResourseId="SitemapDesigner.Unknown">
         <SubArea Id="subarea_4e3aa6b3" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cti_request" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
         <SubArea Id="subarea_2e44143d" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cti_approvaldecision" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_crr0001" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cti_clientreportrequest" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
+        <SubArea Id="subarea_cli0001" Icon="/_imgs/imagestrips/transparent_spacer.gif" Entity="cti_client" Client="All,Outlook,OutlookLaptopClient,OutlookWorkstationClient,Web" AvailableOffline="true" PassParams="false" Sku="All,OnPremise,Live,SPLA" />
       </Group>
     </Area>
   </SiteMap>
