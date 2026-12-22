@@ -3,8 +3,9 @@
 > **Status: built and tested in the dev environment on 22 December 2026.** The two tables,
 > the approval flow, the business rule, the security role changes and the menu entries are
 > live in dev and exported to source through the pipeline. The Power BI page is built in the Power BI
-> service. Still to build: the Canvas app screen and the reminder branch. Not yet deployed to
-> test or prod.
+> service, and the Request Hub canvas app has a new report request screen (saved in dev, not
+> yet published or exported). Still to build: the reminder branch. Not yet deployed to test
+> or prod.
 >
 > All data is synthetic. Harbourgate Asset Management is a fictional firm and every client
 > name is made up.
@@ -36,6 +37,11 @@ approved, one rejected by the fallback approver, and one rejected automatically 
 client was inactive.
 
 ![Flow run history showing three successful runs](screenshots/flow-run-history.png)
+
+The new screen in the Request Hub canvas app. Submitting it creates the request and starts
+the approval:
+
+![New report request screen in the canvas app](screenshots/canvas-new-report-request.png)
 
 A request after the regional approver approved it, with Status set by the flow:
 
