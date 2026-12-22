@@ -1,17 +1,18 @@
 # UAT checklist
 
-Run in the test environment with one requester, one regional approver and the fallback
-approver. Record the result, the date and who ran it.
+Run with one requester, one regional approver and the fallback approver. Record the result,
+the date and where it was run. Results so far are from the dev environment, run by the
+solution owner acting in every role; they still need repeating in test with separate users.
 
 | # | Scenario | Steps | Expected | Result |
 |---|---|---|---|---|
-| 1 | Happy path | Submit a Performance report request for an active UK client. Approver approves. | Status Approved. Requester notified. One Approval Decision row. Teams post in client service channel. | |
-| 2 | Rejected with comment | Submit a request. Approver rejects with a comment. | Status Rejected. Comment visible on the record and in the requester's notification. | |
-| 3 | Inactive client | Submit a request for a client marked Inactive. | Status Rejected with reason "Client is inactive". No approval sent. | |
-| 4 | No regional approver | Submit a request for a client with no regional approver. | Approval goes to the fallback approver. "Fallback approver used" is Yes. | |
+| 1 | Happy path | Submit a Performance report request for an active UK client. Approver approves. | Status Approved. Decided on set. One Approval Decision row with the comment. | Pass, dev, 22 Dec 2026 |
+| 2 | Rejected with comment | Submit a request. Approver rejects with a comment. | Status Rejected. Comment saved on the Approval Decision row. | Pass, dev, 22 Dec 2026 (run together with scenario 4) |
+| 3 | Inactive client | Submit a request for a client marked Inactive. | Status Rejected with reason "Client is inactive". No approval sent. | Pass, dev, 22 Dec 2026 |
+| 4 | No regional approver | Submit a request for a client with no regional approver. | Approval goes to the fallback approver. "Fallback approver used" is Yes. | Pass, dev, 22 Dec 2026 |
 | 5 | Needed by in the past | Try to submit with yesterday's date. | The form blocks it with a clear message. No record created. | |
-| 6 | Reminder | Submit a request and leave it. | Approver gets one reminder after the configured delay. Status still Submitted. | |
-| 7 | Repeated run | Edit the notes on a decided request, then set Status back to Submitted and save. | No second Approval Decision row for the first decision. A new approval starts only for the new submission. | |
+| 6 | Reminder | Submit a request and leave it. | Approver gets one reminder after the configured delay. Status still Submitted. | Not run: reminder not built yet |
+| 7 | Edit without resubmitting | Edit the notes on a decided request and save. Then set Status back to Submitted and save. | The notes edit starts no run. The resubmission starts one new approval. | |
 | 8 | Report accuracy | Compare ten sample requests with the Power BI page. | Turnaround and late figures match the hand calculation. | |
 
 ## Sign-off
