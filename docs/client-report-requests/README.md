@@ -46,6 +46,11 @@ approval sent:
 
 ![Request rejected automatically for an inactive client](screenshots/inactive-client-rejected.png)
 
+The Power BI page over the 60 sample requests. How each figure is worked out, and the check
+against the sample file, is in [power-bi.md](power-bi.md):
+
+![Power BI page for client report requests](screenshots/power-bi-page.png)
+
 Results for each scenario are in [uat-checklist.md](uat-checklist.md).
 
 ## What changes for the team
