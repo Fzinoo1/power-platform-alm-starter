@@ -7,6 +7,14 @@
     {
       "SchemaName": "cti_NotificationsEnabled",
       "Value": "yes"
+    },
+    {
+      "SchemaName": "cti_FallbackApproverEmail",
+      "Value": "fred@freddieilesanmigmail.onmicrosoft.com"
+    },
+    {
+      "SchemaName": "cti_ReminderAfterDays",
+      "Value": "1"
     }
   ],
   "ConnectionReferences": []

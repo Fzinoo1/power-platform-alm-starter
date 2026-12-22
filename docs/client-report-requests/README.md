@@ -1,9 +1,10 @@
 # Client report requests: a second process on Request Hub
 
-> **Status: designed, not yet built in the tenant.** This folder holds the analysis and the
-> build specification. The tables, flow and Power BI page are built in the dev environment by
-> following [BUILD.md](BUILD.md), then exported through the same pipeline as the rest of the
-> solution. This note comes out once that is done and the screenshots are in.
+> **Status: built and tested in the dev environment on 22 December 2026.** The two tables,
+> the approval flow, the business rule, the security role changes and the menu entries are
+> live in dev and exported to source through the pipeline. The Power BI page is built in the Power BI
+> service, and the Request Hub canvas app has a new report request screen (published in dev). Still to build: the reminder branch. Not yet deployed to test
+> or prod.
 >
 > All data is synthetic. Harbourgate Asset Management is a fictional firm and every client
 > name is made up.
@@ -27,6 +28,35 @@ spreadsheet today.
 | [schools-variant.md](schools-variant.md) | The same pattern as a staff request service for a group of schools, with a Copilot Studio agent |
 
 Sample data for testing is in [`data/client-report-requests/`](../../data/client-report-requests).
+
+## Evidence from the dev build
+
+Three test requests were submitted on 22 December 2026. All three flow runs succeeded: one
+approved, one rejected by the fallback approver, and one rejected automatically because the
+client was inactive.
+
+![Flow run history showing three successful runs](screenshots/flow-run-history.png)
+
+The new screen in the Request Hub canvas app. Submitting it creates the request and starts
+the approval:
+
+![New report request screen in the canvas app](screenshots/canvas-new-report-request.png)
+
+A request after the regional approver approved it, with Status set by the flow:
+
+![Request approved by the regional approver](screenshots/request-approved.png)
+
+The inactive-client request, rejected by the flow with the reason written to Notes and no
+approval sent:
+
+![Request rejected automatically for an inactive client](screenshots/inactive-client-rejected.png)
+
+The Power BI page over the 60 sample requests. How each figure is worked out, and the check
+against the sample file, is in [power-bi.md](power-bi.md):
+
+![Power BI page for client report requests](screenshots/power-bi-page.png)
+
+Results for each scenario are in [uat-checklist.md](uat-checklist.md).
 
 ## What changes for the team
 
