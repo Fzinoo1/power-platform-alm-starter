@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{e3270398-a02d-4e40-a3f3-f86182c79d5c}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form>
+      <tabs>
+        <tab verticallayout="true" id="{0bdde7cd-d7be-4941-b802-b1f058ecf017}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{97253acd-364b-4bfe-a2de-9d73c27ec793}">
+                  <labels>
+                    <label description="General" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{65e73f65-5cf7-46a9-b3e0-63e574235809}">
+                        <labels>
+                          <label description="Title" languagecode="1033" />
+                        </labels>
+                        <control id="cti_title" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="cti_title" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f413147f-93c9-4874-8935-77765d333378}">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{80d2261f-825e-4ce9-b6c6-5cc2de86b6d6}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Client" languagecode="1033" />
+                        </labels>
+                        <control id="cti_client" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cti_client" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8b31625a-b711-4a44-80f1-33da1423bb01}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Report type" languagecode="1033" />
+                        </labels>
+                        <control id="cti_reporttype" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="cti_reporttype" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ca6889db-5679-4e17-bef8-f7d30f193cd9}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Needed by" languagecode="1033" />
+                        </labels>
+                        <control id="cti_neededby" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="cti_neededby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{9d81f5fe-9e42-4dad-a202-2fd8a24e56e1}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="cti_status" classid="{3EF39988-22BB-4f0b-BBBE-64B5A3748AEE}" datafieldname="cti_status" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7a95d46a-3246-448a-8824-b1993ec43b2d}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Notes" languagecode="1033" />
+                        </labels>
+                        <control id="cti_notes" classid="{E0DECE4B-6FC8-4a8f-A065-082708572369}" datafieldname="cti_notes" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0882b6fa-cc88-4a7d-9e16-32e65f5070b5}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Requested by" languagecode="1033" />
+                        </labels>
+                        <control id="cti_requestedby" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="cti_requestedby" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ff77e098-4a97-4dbd-94f5-14094ee4fdf8}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Decided on" languagecode="1033" />
+                        </labels>
+                        <control id="cti_decidedon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="cti_decidedon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{61b5bed5-4f83-4efe-8bcb-827bb1c9e143}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Delivered on" languagecode="1033" />
+                        </labels>
+                        <control id="cti_deliveredon" classid="{5B773807-9FB2-42db-97C3-7A91EFF8ADFF}" datafieldname="cti_deliveredon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{514af2b8-1af3-433e-b276-c6bf0b594899}" showlabel="true" locklevel="0">
+                        <labels>
+                          <label description="Fallback approver used" languagecode="1033" />
+                        </labels>
+                        <control id="cti_fallbackused" classid="{67FAC785-CD58-4f9f-ABB3-4B7DDC6ED5ED}" datafieldname="cti_fallbackused" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
