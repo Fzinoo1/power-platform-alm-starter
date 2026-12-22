@@ -7,6 +7,14 @@
     {
       "SchemaName": "cti_NotificationsEnabled",
       "Value": "yes"
+    },
+    {
+      "SchemaName": "cti_FallbackApproverEmail",
+      "Value": "REPLACE_WITH_FALLBACK_APPROVER_UPN"
+    },
+    {
+      "SchemaName": "cti_ReminderAfterDays",
+      "Value": "1"
     }
   ],
   "ConnectionReferences": []

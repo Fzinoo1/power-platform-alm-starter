@@ -10,7 +10,7 @@ solution owner acting in every role; they still need repeating in test with sepa
 | 2 | Rejected with comment | Submit a request. Approver rejects with a comment. | Status Rejected. Comment saved on the Approval Decision row. | Pass, dev, 22 Dec 2026 (run together with scenario 4) |
 | 3 | Inactive client | Submit a request for a client marked Inactive. | Status Rejected with reason "Client is inactive". No approval sent. | Pass, dev, 22 Dec 2026 |
 | 4 | No regional approver | Submit a request for a client with no regional approver. | Approval goes to the fallback approver. "Fallback approver used" is Yes. | Pass, dev, 22 Dec 2026 |
-| 5 | Needed by in the past | Try to submit with yesterday's date. | The form blocks it with a clear message. No record created. | |
+| 5 | Needed by in the past | Try to submit with yesterday's date. | The save is refused with "Needed by cannot be in the past". No record created. | Pass, dev, 22 Dec 2026 (through the Web API; form not yet checked) |
 | 6 | Reminder | Submit a request and leave it. | Approver gets one reminder after the configured delay. Status still Submitted. | Not run: reminder not built yet |
 | 7 | Edit without resubmitting | Edit the notes on a decided request and save. Then set Status back to Submitted and save. | The notes edit starts no run. The resubmission starts one new approval. | |
 | 8 | Report accuracy | Compare ten sample requests with the Power BI page. | Turnaround and late figures match the hand calculation. | |
